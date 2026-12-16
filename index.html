@@ -130,7 +130,8 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 #gwrap .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
 #gwrap .or::before,#gwrap .or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.4}
 #agoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
-#agoogle svg{width:20px;height:20px;flex:none}
+#agoogle svg,#agithub svg{width:20px;height:20px;flex:none}
+#agithub{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
 .err{color:var(--bad);font-size:14px;min-height:20px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -243,11 +244,14 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 <section id="p-acct" role="tabpanel" hidden>
   <h2 class="sec">我的账号</h2>
   <div class="panel" style="max-width:520px;display:grid;gap:12px">
-    <h3 style="margin:0">连接 Google 账号（可选）</h3>
+    <h3 style="margin:0">连接其他账号（可选）</h3>
     <p class="sub" style="margin:0" id="gstate"></p>
     <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 连接 Google 账号</button>
     <div class="msg" id="gmsg"></div>
-    <p class="note" style="margin:0">连接后，下次可以直接点“使用 Google 账号登录”进入同一个账号，学习记录不会变。不连接也完全没关系，继续用用户名和密码就可以。</p>
+    <p class="sub" style="margin:0" id="hstate"></p>
+    <button class="btn alt" type="button" id="hconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> 连接 GitHub 账号</button>
+    <div class="msg" id="hmsg"></div>
+    <p class="note" style="margin:0">连接后，下次可以直接点“使用 Google / GitHub 账号登录”进入同一个账号，学习记录不会变。不连接也完全没关系，继续用用户名和密码就可以。</p>
   </div>
 </section>
 
@@ -287,6 +291,9 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <button class="btn alt" type="button" id="agoogle">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
         使用 Google 账号登录
+      </button>
+      <button class="btn alt" type="button" id="agithub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        使用 GitHub 账号登录
       </button>
     </div>
     <p class="note" id="anote">账号只保存在这台设备的这个浏览器里。在公用电脑上学完请点“退出登录”。忘记密码无法找回，可以注册一个新账号。</p>
@@ -8422,6 +8429,9 @@ function authMsg(code) {
     'auth/user-disabled': '这个账号已被停用，请联系老师。',
     'auth/popup-closed-by-user': '',
     'auth/cancelled-popup-request': '',
+    'auth/operation-not-supported-in-this-environment': '请不要直接打开文件，请用网站地址（https://oneedusg.github.io/…）打开再用 Google 登录。',
+    'auth/account-exists-with-different-credential': '这个邮箱已经用别的方式注册过了。请先用原来的方式登录，再到“账号”里连接。',
+    'auth/operation-not-allowed': '这种登录方式还没有在 Firebase 里打开，请老师设置。',
     'auth/popup-blocked': '浏览器拦截了弹出窗口，请允许弹窗后再试。',
     'auth/unauthorized-domain': '这个网址还没有加入 Firebase 的“已授权网域”，请老师设置。',
   })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 设置不对，请老师检查 index.html 里的 FIREBASE 设置。' : '出错了，请再试一次。');
@@ -8454,11 +8464,11 @@ async function startCloud(user) {
   let name;
   if (!snap.exists) {
     const p = pendingSignup && pendingSignup.email === user.email ? pendingSignup : null;
-    name = p ? p.name : (user.displayName || user.email.split('@')[0]).slice(0, 20);
+    name = p ? p.name : (user.displayName || (user.email || '').split('@')[0] || '新同学').slice(0, 20);
     const d = p ? p.data : fresh();
     await ref.set({name, prog: d.prog, mine: d.mine, set: d.set, created: firebase.firestore.FieldValue.serverTimestamp()});
     S = d;
-  } else { const v = snap.data(); name = v.name || user.email.split('@')[0]; applyRemote(v); }
+  } else { const v = snap.data(); name = v.name || user.displayName || (user.email || '').split('@')[0] || '新同学'; applyRemote(v); }
   pendingSignup = null;
   REF = ref; USER = user.uid;
   showApp(name); syncNote('已保存');
@@ -8486,42 +8496,47 @@ async function submitCloud(name, pw, err) {
   } else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
 }
 
-async function googleSignIn() {
+const OAUTH = {
+  google: { id: 'google.com', label: 'Google', make: () => new firebase.auth.GoogleAuthProvider(), btn: 'agoogle', pre: 'g' },
+  github: { id: 'github.com', label: 'GitHub', make: () => { const p = new firebase.auth.GithubAuthProvider(); p.addScope('user:email'); return p; }, btn: 'agithub', pre: 'h' }
+};
+
+async function oauthSignIn(key) {
   const err = $('aerr'); err.textContent = '';
   if (!CLOUD) return;
-  $('agoogle').disabled = true;
+  const o = OAUTH[key]; const b = $(o.btn); b.disabled = true;
   try {
     const P = firebase.auth.Auth.Persistence;
     await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
-    await CLOUD.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-  } catch (x) { err.textContent = authMsg(x && x.code); }
-  finally { $('agoogle').disabled = false; }
+    await CLOUD.auth.signInWithPopup(o.make());
+  } catch (x) { console.error(o.label + ' sign-in:', x); err.textContent = authMsg(x && x.code); }
+  finally { b.disabled = false; }
 }
 
-function googleInfo() {
-  const u = CLOUD && CLOUD.auth.currentUser;
-  return u && u.providerData.find(d => d.providerId === 'google.com');
-}
 function renderAcct() {
-  const g = googleInfo();
-  $('gmsg').textContent = '';
-  $('gstate').textContent = g ? '已连接：' + (g.email || 'Google 账号') : '还没有连接 Google 账号。';
-  $('gconnect').hidden = !!g;
+  const u = CLOUD && CLOUD.auth.currentUser;
+  Object.values(OAUTH).forEach(o => {
+    const info = u && u.providerData.find(d => d.providerId === o.id);
+    $(o.pre + 'msg').textContent = '';
+    $(o.pre + 'state').textContent = info ? '已连接 ' + o.label + '：' + (info.email || info.displayName || '') : '还没有连接 ' + o.label + ' 账号。';
+    $(o.pre + 'connect').hidden = !!info;
+  });
 }
-async function connectGoogle() {
-  const m = $('gmsg'); m.textContent = '';
+async function oauthConnect(key) {
+  const o = OAUTH[key]; const m = $(o.pre + 'msg'); m.textContent = '';
   const u = CLOUD && CLOUD.auth.currentUser;
   if (!u) return;
-  $('gconnect').disabled = true;
+  const b = $(o.pre + 'connect'); b.disabled = true;
   try {
-    await u.linkWithPopup(new firebase.auth.GoogleAuthProvider());
-    renderAcct(); m.textContent = '连接成功！';
+    await u.linkWithPopup(o.make());
+    renderAcct(); $(o.pre + 'msg').textContent = '连接成功！';
   } catch (x) {
+    console.error(o.label + ' link:', x);
     const c = x && x.code;
-    m.textContent = c === 'auth/credential-already-in-use' ? '这个 Google 账号已经连接了另一个账号，请换一个 Google 账号。'
+    m.textContent = c === 'auth/credential-already-in-use' ? '这个 ' + o.label + ' 账号已经连接了另一个账号，请换一个账号。'
       : c === 'auth/provider-already-linked' ? '已经连接过了。'
       : authMsg(c);
-  } finally { $('gconnect').disabled = false; }
+  } finally { b.disabled = false; }
 }
 
 async function submitAuth(e) {
@@ -8831,8 +8846,10 @@ document.addEventListener('keydown', e => {
 });
 
 $('authf').addEventListener('submit', submitAuth);
-$('agoogle').addEventListener('click', googleSignIn);
-$('gconnect').addEventListener('click', connectGoogle);
+$('agoogle').addEventListener('click', () => oauthSignIn('google'));
+$('agithub').addEventListener('click', () => oauthSignIn('github'));
+$('gconnect').addEventListener('click', () => oauthConnect('google'));
+$('hconnect').addEventListener('click', () => oauthConnect('github'));
 $('m-login').addEventListener('click', () => setMode('login'));
 $('m-signup').addEventListener('click', () => setMode('signup'));
 $('ashow').addEventListener('change', e => { $('ap').type = $('ap2').type = e.target.checked ? 'text' : 'password'; });
