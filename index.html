@@ -126,6 +126,11 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
 .atabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 #authf{display:grid;gap:12px}
 #authf .btn{width:100%;margin-top:4px}
+#gwrap{display:grid;gap:12px}
+#gwrap .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+#gwrap .or::before,#gwrap .or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.4}
+#agoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+#agoogle svg{width:20px;height:20px;flex:none}
 .err{color:var(--bad);font-size:14px;min-height:20px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -150,6 +155,7 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
     <button id="t-study" role="tab" aria-selected="true" data-tab="study">学习</button>
     <button id="t-book" role="tab" aria-selected="false" data-tab="book">生词本<span class="n" id="t-n" hidden>0</span></button>
     <button id="t-bank" role="tab" aria-selected="false" data-tab="bank">词库 · 添加单词</button>
+    <button id="t-acct" role="tab" aria-selected="false" data-tab="acct" hidden>账号</button>
     <button id="t-admin" role="tab" aria-selected="false" data-tab="admin" hidden>老师后台</button>
     <div class="who"><span class="note" id="sync"></span><span class="rank" id="rank" hidden></span><span>你好，</span><b id="who"></b><button id="logout" type="button">退出登录</button></div>
   </nav>
@@ -234,6 +240,17 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
   </div>
 </section>
 
+<section id="p-acct" role="tabpanel" hidden>
+  <h2 class="sec">我的账号</h2>
+  <div class="panel" style="max-width:520px;display:grid;gap:12px">
+    <h3 style="margin:0">连接 Google 账号（可选）</h3>
+    <p class="sub" style="margin:0" id="gstate"></p>
+    <button class="btn alt" type="button" id="gconnect" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg style="width:20px;height:20px;flex:none" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> 连接 Google 账号</button>
+    <div class="msg" id="gmsg"></div>
+    <p class="note" style="margin:0">连接后，下次可以直接点“使用 Google 账号登录”进入同一个账号，学习记录不会变。不连接也完全没关系，继续用用户名和密码就可以。</p>
+  </div>
+</section>
+
 <section id="p-admin" role="tabpanel" hidden>
   <div class="head" style="margin-bottom:12px">
     <div><h2 class="sec">老师后台</h2><p class="sub" style="margin:0" id="adinfo">只有管理员账号能看到这一页。</p></div>
@@ -265,6 +282,13 @@ nav .who button{border-radius:10px;padding:10px 12px;text-decoration:underline;t
       <div class="err" id="aerr" role="alert"></div>
       <button class="btn" type="submit" id="ago">登录</button>
     </form>
+    <div id="gwrap" hidden>
+      <div class="or">或者</div>
+      <button class="btn alt" type="button" id="agoogle">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        使用 Google 账号登录
+      </button>
+    </div>
     <p class="note" id="anote">账号只保存在这台设备的这个浏览器里。在公用电脑上学完请点“退出登录”。忘记密码无法找回，可以注册一个新账号。</p>
   </div>
 </div>
@@ -8220,6 +8244,7 @@ function lock(on) {
 function showApp(name) {
   buildWords(); Q = null; tab('study'); renderAll();
   $('who').textContent = name;
+  $('t-acct').hidden = !(FIREBASE && CLOUD && !isAdmin());
   $('t-admin').hidden = !isAdmin(); $('addetail').innerHTML = ''; ADM = null;
   $('ap').value = ''; $('ap2').value = '';
   lock(false);
@@ -8394,8 +8419,12 @@ function authMsg(code) {
     'auth/too-many-requests': '尝试次数太多，请过几分钟再试。',
     'auth/network-request-failed': '连不上网络，请检查网络后再试。',
     'auth/operation-not-allowed': '老师还没有在 Firebase 里打开“电子邮件/密码”登录。',
-    'auth/user-disabled': '这个账号已被停用，请联系老师。'
-  })[code] || (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 设置不对，请老师检查 index.html 里的 FIREBASE 设置。' : '出错了，请再试一次。');
+    'auth/user-disabled': '这个账号已被停用，请联系老师。',
+    'auth/popup-closed-by-user': '',
+    'auth/cancelled-popup-request': '',
+    'auth/popup-blocked': '浏览器拦截了弹出窗口，请允许弹窗后再试。',
+    'auth/unauthorized-domain': '这个网址还没有加入 Firebase 的“已授权网域”，请老师设置。',
+  })[code] ?? (/api-key|invalid-api|configuration|app-not-authorized|unauthorized-domain/.test(code || '') ? 'Firebase 设置不对，请老师检查 index.html 里的 FIREBASE 设置。' : '出错了，请再试一次。');
 }
 let pendingSignup = null;
 async function initCloud() {
@@ -8411,6 +8440,7 @@ async function initCloud() {
   }
   $('anote').textContent = '账号保存在网上，在任何电脑、平板或手机上都能登录。请记住你的密码；忘记了请告诉老师。在公用电脑上学完请点“退出登录”。';
   $('ago').disabled = false;
+  $('gwrap').hidden = false;
   CLOUD.auth.onAuthStateChanged(u => { if (u) startCloud(u).catch(() => { $('aerr').textContent = '读取学习记录失败，请刷新页面再试。'; CLOUD.auth.signOut(); }); else if (!USER) lock(true); });
 }
 function applyRemote(v) {
@@ -8424,7 +8454,7 @@ async function startCloud(user) {
   let name;
   if (!snap.exists) {
     const p = pendingSignup && pendingSignup.email === user.email ? pendingSignup : null;
-    name = p ? p.name : user.email.split('@')[0];
+    name = p ? p.name : (user.displayName || user.email.split('@')[0]).slice(0, 20);
     const d = p ? p.data : fresh();
     await ref.set({name, prog: d.prog, mine: d.mine, set: d.set, created: firebase.firestore.FieldValue.serverTimestamp()});
     S = d;
@@ -8454,6 +8484,44 @@ async function submitCloud(name, pw, err) {
     pendingSignup = {email, name, data};
     await CLOUD.auth.createUserWithEmailAndPassword(email, pw);
   } else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
+}
+
+async function googleSignIn() {
+  const err = $('aerr'); err.textContent = '';
+  if (!CLOUD) return;
+  $('agoogle').disabled = true;
+  try {
+    const P = firebase.auth.Auth.Persistence;
+    await CLOUD.auth.setPersistence($('arem').checked ? P.LOCAL : P.SESSION);
+    await CLOUD.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  } catch (x) { err.textContent = authMsg(x && x.code); }
+  finally { $('agoogle').disabled = false; }
+}
+
+function googleInfo() {
+  const u = CLOUD && CLOUD.auth.currentUser;
+  return u && u.providerData.find(d => d.providerId === 'google.com');
+}
+function renderAcct() {
+  const g = googleInfo();
+  $('gmsg').textContent = '';
+  $('gstate').textContent = g ? '已连接：' + (g.email || 'Google 账号') : '还没有连接 Google 账号。';
+  $('gconnect').hidden = !!g;
+}
+async function connectGoogle() {
+  const m = $('gmsg'); m.textContent = '';
+  const u = CLOUD && CLOUD.auth.currentUser;
+  if (!u) return;
+  $('gconnect').disabled = true;
+  try {
+    await u.linkWithPopup(new firebase.auth.GoogleAuthProvider());
+    renderAcct(); m.textContent = '连接成功！';
+  } catch (x) {
+    const c = x && x.code;
+    m.textContent = c === 'auth/credential-already-in-use' ? '这个 Google 账号已经连接了另一个账号，请换一个 Google 账号。'
+      : c === 'auth/provider-already-linked' ? '已经连接过了。'
+      : authMsg(c);
+  } finally { $('gconnect').disabled = false; }
 }
 
 async function submitAuth(e) {
@@ -8674,9 +8742,10 @@ function tab(t) {
   cur = t;
   if (t === 'admin' && !isAdmin()) t = 'study';
   cur = t;
-  ['study', 'book', 'bank', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
+  ['study', 'book', 'bank', 'acct', 'admin'].forEach(n => { $('t-' + n).setAttribute('aria-selected', n === t); $('p-' + n).hidden = n !== t; });
   if (t === 'book') renderBook();
   if (t === 'bank') renderBank();
+  if (t === 'acct') renderAcct();
   if (t === 'admin') loadAdmin();
   if (t === 'study' && Q && Q.i >= Q.queue.length) { /* keep summary */ }
 }
@@ -8762,6 +8831,8 @@ document.addEventListener('keydown', e => {
 });
 
 $('authf').addEventListener('submit', submitAuth);
+$('agoogle').addEventListener('click', googleSignIn);
+$('gconnect').addEventListener('click', connectGoogle);
 $('m-login').addEventListener('click', () => setMode('login'));
 $('m-signup').addEventListener('click', () => setMode('signup'));
 $('ashow').addEventListener('change', e => { $('ap').type = $('ap2').type = e.target.checked ? 'text' : 'password'; });
